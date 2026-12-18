@@ -104,8 +104,26 @@ input,select,textarea{width:100%;margin-top:4px;padding:11px 12px;border:1px sol
 form .btn{justify-self:center}
 footer{padding:40px 22px 60px;font-size:.85rem;color:var(--mute)}
 footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;color:var(--accent)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cover{transition:none}}
+/* Animasi scroll */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js .rv-l{transform:translateX(-50px)}
+.js .rv-r{transform:translateX(50px)}
+.js .rv-z{transform:scale(.85)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.js .hero .top>*{opacity:0}
+body.go .hero .top>*{animation:heroIn 1.2s ease forwards}
+body.go .hero .top p:first-child{animation-delay:.3s}
+body.go .hero h1{animation-delay:.6s}
+body.go .hero .tgl{animation-delay:.9s}
+@keyframes monoIn{from{opacity:0}to{opacity:.12}}
+.js .hero .mono{opacity:0}
+body.go .hero .mono{animation:monoIn 2s ease .2s forwards}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cover{transition:none}
+.js .rv,.js .hero .top>*{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
 </style>
+<script>document.documentElement.className="js"</script>
 </head>
 <body class="lock">
 
@@ -133,23 +151,23 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
 
 <!-- ===== AYAT ===== -->
 <section>
-  <div class="mono2">A&amp;N</div>
-  <p style="margin:22px 0 14px;font-style:italic">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.</p>
-  <p><b>Ar-Rum : 21</b></p>
+  <div class="mono2 rv rv-z">A&amp;N</div>
+  <p class="rv" style="--d:.15s;margin:22px 0 14px;font-style:italic">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.</p>
+  <p class="rv" style="--d:.3s"><b>Ar-Rum : 21</b></p>
 </section>
 
 <!-- ===== MEMPELAI ===== -->
 <section>
-  <h2>Mempelai</h2>
-  <p style="margin-bottom:34px">Assalamu’alaikum Wr. Wb.<br>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
-  <div class="person">
+  <h2 class="rv">Mempelai</h2>
+  <p class="rv" style="margin-bottom:34px">Assalamu’alaikum Wr. Wb.<br>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
+  <div class="person rv rv-l">
     <div class="oval pria"></div>
     <div class="nm">Nanda</div>
     <div class="full">Nanda Pratama</div>
     <p>Putra dari Bapak Wahyudi<br>&amp; Ibu Maryati</p>
     <a class="ig" href="https://instagram.com/" target="_blank" rel="noopener">@nandapratama</a>
   </div>
-  <div class="person">
+  <div class="person rv rv-r">
     <div class="oval wanita"></div>
     <div class="nm">Ayu</div>
     <div class="full">Ayu Anggraini</div>
@@ -160,8 +178,8 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
 
 <!-- ===== COUNTDOWN ===== -->
 <section>
-  <h2>Menuju Hari Bahagia</h2>
-  <div class="count">
+  <h2 class="rv">Menuju Hari Bahagia</h2>
+  <div class="count rv rv-z">
     <div><b id="d">0</b><span>Hari</span></div>
     <div><b id="h">0</b><span>Jam</span></div>
     <div><b id="m">0</b><span>Menit</span></div>
@@ -171,8 +189,8 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
 
 <!-- ===== ACARA ===== -->
 <section>
-  <h2>Save The Date</h2>
-  <div class="event">
+  <h2 class="rv">Save The Date</h2>
+  <div class="event rv rv-z">
     <h3>AKAD NIKAH</h3>
     <div class="day">Sabtu</div>
     <div class="big">20</div>
@@ -181,7 +199,7 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
     <p class="loc">Masjid Al-Ikhlas</p>
     <p>Jl. Merdeka No. 10, Jakarta</p>
   </div>
-  <div class="event">
+  <div class="event rv rv-z">
     <h3>RESEPSI</h3>
     <div class="day">Sabtu</div>
     <div class="big">20</div>
@@ -195,24 +213,24 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
 
 <!-- ===== CERITA ===== -->
 <section>
-  <h2>Kisah Kami</h2>
+  <h2 class="rv">Kisah Kami</h2>
   <div class="story">
-    <div><b>Awal Bertemu</b><p>Kami dipertemukan sebagai rekan kerja dalam satu perusahaan dan saling mengenal hingga akhirnya memutuskan untuk saling berkomitmen.</p></div>
-    <div><b>Lamaran</b><p>Kami bertemu untuk pertama kalinya dalam pertemuan keluarga untuk mengikat hubungan yang lebih serius.</p></div>
-    <div><b>Menikah</b><p>Kami memutuskan untuk saling berkomitmen hingga akhirnya menikah dan saling melengkapi sebagai pasangan suami istri.</p></div>
+    <div class="rv rv-l"><b>Awal Bertemu</b><p>Kami dipertemukan sebagai rekan kerja dalam satu perusahaan dan saling mengenal hingga akhirnya memutuskan untuk saling berkomitmen.</p></div>
+    <div class="rv rv-l" style="--d:.15s"><b>Lamaran</b><p>Kami bertemu untuk pertama kalinya dalam pertemuan keluarga untuk mengikat hubungan yang lebih serius.</p></div>
+    <div class="rv rv-l" style="--d:.3s"><b>Menikah</b><p>Kami memutuskan untuk saling berkomitmen hingga akhirnya menikah dan saling melengkapi sebagai pasangan suami istri.</p></div>
   </div>
 </section>
 
 <!-- ===== GALERI ===== -->
 <section>
-  <h2>Our Moments</h2>
-  <div class="gal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h2 class="rv">Our Moments</h2>
+  <div class="gal"><i class="rv rv-z" style="--d:0s"></i><i class="rv rv-z" style="--d:.1s"></i><i class="rv rv-z" style="--d:.2s"></i><i class="rv rv-z" style="--d:.3s"></i><i class="rv rv-z" style="--d:.4s"></i><i class="rv rv-z" style="--d:.5s"></i></div>
 </section>
 
 <!-- ===== RSVP ===== -->
 <section>
-  <h2>Konfirmasi Kehadiran</h2>
-  <div class="card">
+  <h2 class="rv">Konfirmasi Kehadiran</h2>
+  <div class="card rv">
     <form id="rsvp">
       <label>Nama<input id="nama" name="nama" required></label>
       <label>Kehadiran<select name="hadir"><option>Hadir</option><option>Tidak hadir</option></select></label>
@@ -223,7 +241,7 @@ footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;
   </div>
 </section>
 
-<footer>
+<footer class="rv">
   <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
   <p style="margin-top:14px">Wassalamu’alaikum Wr. Wb.</p>
   <b>Ayu &amp; Nanda</b>
@@ -242,8 +260,16 @@ if (to) { document.getElementById('guest').textContent = to; document.getElement
 document.getElementById('open').addEventListener('click', function(){
   document.getElementById('cover').classList.add('open');
   document.body.classList.remove('lock');
+  document.body.classList.add('go');
   window.scrollTo(0, 0);
+  setTimeout(function(){ document.getElementById('cover').style.display = 'none'; }, 1000);
 });
+
+// Animasi muncul saat di-scroll
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .15 }) : null;
+document.querySelectorAll('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
 
 // Hitung mundur
 function tick(){
