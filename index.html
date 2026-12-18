@@ -53,7 +53,7 @@ background:var(--foto-cover) center/cover,linear-gradient(160deg,#7d86a8,#a99bc4
 .hero .mono{position:absolute;top:8vh;font-family:var(--disp);font-size:7rem;opacity:.16;font-weight:600}
 
 /* Kartu */
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 22px;box-shadow:0 10px 30px rgba(95,127,166,.12)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 22px;box-shadow:0 4px 12px rgba(95,127,166,.12)}
 .mono2{font-family:var(--script);font-size:3.6rem;color:var(--accent);line-height:1}
 
 /* Mempelai */
@@ -105,8 +105,8 @@ form .btn{justify-self:center}
 footer{padding:40px 22px 60px;font-size:.85rem;color:var(--mute)}
 footer b{display:block;font-family:var(--script);font-weight:400;font-size:2rem;color:var(--accent)}
 /* ===== Dekorasi bunga ===== */
-.fl{position:absolute;width:var(--s,60px);height:var(--s,60px);margin:calc(var(--s,60px)/-2) 0 0 calc(var(--s,60px)/-2);transform:rotate(var(--r,0deg));pointer-events:none;overflow:visible;z-index:2;filter:drop-shadow(0 2px 3px rgba(80,100,150,.25))}
-.fl.bf{animation:flit 5s ease-in-out infinite}
+.fl{position:absolute;width:var(--s,60px);height:var(--s,60px);margin:calc(var(--s,60px)/-2) 0 0 calc(var(--s,60px)/-2);transform:rotate(var(--r,0deg));pointer-events:none;overflow:visible;z-index:2}
+#cover .fl.bf{animation:flit 5s ease-in-out infinite}
 @keyframes flit{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(calc(var(--r) + 8deg))}}
 .arch,.event,.card,.oval{position:relative}
 .arch::before,.event::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:inherit;pointer-events:none}
@@ -121,9 +121,9 @@ h2::after{content:"";display:block;width:90px;height:1px;margin:12px auto 0;back
 .ayat{padding-top:36px}
 @media(prefers-reduced-motion:reduce){.fl.bf{animation:none}}
 /* Animasi scroll */
-.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
-.js .rv-l{transform:translateX(-50px)}
-.js .rv-r{transform:translateX(50px)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease-out;transition-delay:var(--d,0s)}
+.js .rv-l{transform:translateX(-30px)}
+.js .rv-r{transform:translateX(30px)}
 .js .rv-z{transform:scale(.85)}
 .js .rv.in{opacity:1;transform:none}
 .js .rv:not(.in){transition-delay:0s}
